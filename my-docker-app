@@ -1,0 +1,28 @@
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello Chinna! This is running inside Docker 🚀"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
+
+# Base image
+FROM python:3.10-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy files
+COPY . /app
+
+# Install dependencies
+RUN pip install flask
+
+# Expose port
+EXPOSE 5000
+
+# Run app
+CMD ["python", "app.py"]
